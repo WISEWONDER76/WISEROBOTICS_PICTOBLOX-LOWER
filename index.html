@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Carnival: PictoBlox Projects for Lower Level Class</title>
+    <style>
+        /* --- General Styles --- */
+        body {
+            /* --- UPDATED FONT STYLES FOR CONSISTENCY AND READABILITY --- */
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1.1em; /* Slightly increased default size */
+            font-weight: bold; /* Ensures all text is bold */
+            /* -------------------------------------------------------- */
+            background-color: #f7f7f7;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        
+        /* --- Sidebar & Navigation --- */
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 100;
+            top: 0;
+            left: 0;
+            background-color: #2b3a42;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            text-align: left;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.4);
+        }
+        .sidebar a {
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 1.3em; /* Increased font size for links */
+            color: #FFD700;
+            display: block;
+            transition: 0.3s;
+        }
+        .sidebar a:hover {
+            color: #fff;
+            background-color: #4CAF50;
+        }
+        .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px !important;
+            margin-left: 50px;
+            color: #fff !important;
+        }
+
+        /* --- Header & Logo --- */
+        #main {
+            transition: margin-left .5s;
+            padding: 20px;
+        }
+        .header {
+            background-color: #FFD700;
+            padding: 30px 20px;
+            color: #C00000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-size: 2.8em; /* Slightly larger heading */
+            font-weight: bold;
+            letter-spacing: 2px;
+            border-bottom: 5px solid #FF69B4;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* --- UPDATED LOGO STYLE (Kept large size from last request) --- */
+        .logo-placeholder {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 200px; 
+            height: 100px; 
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-placeholder img {
+            max-height: 100%;
+            width: auto;
+            display: block;
+        }
+        /* ------------------------------------------ */
+        
+        .openbtn {
+            font-size: 30px;
+            cursor: pointer;
+            background-color: #FF69B4;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+        }
+        
+        /* --- Introduction Section --- */
+        .intro-section {
+            background-color: #fff;
+            margin: 20px auto;
+            padding: 30px;
+            max-width: 900px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        .intro-section h2, .intro-section h3 {
+            font-size: 1.5em; /* Ensure headings are clear */
+        }
+        .block-legend {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .block-item {
+            padding: 8px 12px;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            flex: 1 1 150px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* --- Block Color Mapping --- */
+        .event { background-color: #FFBF00; } 
+        .control { background-color: #FFAB19; } 
+        .motion { background-color: #4A6EAA; } 
+        .looks { background-color: #9966FF; } 
+        .sensing { background-color: #2E8B57; } 
+        .operators { background-color: #3CB371; } 
+        .variables { background-color: #FF8C1A; } 
+        .sound { background-color: #CC4DCC; } 
+
+        /* Specific Section Colors (Tents) */
+        .motion-tent { border-color: #00BFFF; }
+        .story-tent { border-color: #FF69B4; }
+        .logic-lab { border-color: #4CAF50; }
+        .data-zone { border-color: #FFD700; }
+        
+        /* --- Project Card & Details --- */
+        .section-heading {
+            font-size: 2.2em; /* Ensure section titles stand out */
+            margin-top: 40px;
+            padding: 10px;
+            color: #333;
+            background-color: #eee;
+            border-radius: 10px;
+            display: inline-block;
+            text-align: center;
+        }
+        .section-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+            scroll-margin-top: 80px;
+        }
+        .project-card {
+            background-color: #fff;
+            border: 4px solid;
+            border-radius: 15px;
+            width: 350px;
+            padding: 20px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+            text-align: left;
+        }
+        .card-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #00008B;
+        }
+        .card-note {
+            background-color: #E0FFFF;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 1.1em; /* Increased size for notes */
+            margin-bottom: 15px;
+        }
+        .step {
+            margin: 8px 0;
+            font-size: 1.05em; /* Increased size for steps */
+            font-weight: bold; /* Already bold from body, but safe to include */
+        }
+        .block-code {
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: white;
+            font-weight: bold;
+            display: inline-block;
+            margin-right: 5px;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <h3 style="color:white; padding: 0 32px;">Jump To:</h3>
+        <a href="#motion-tent">🎪 Motion Tent</a>
+        <a href="#story-tent">🎭 Story Tent</a>
+        <a href="#logic-lab">🧪 Logic Lab</a>
+        <a href="#data-zone">📊 Data Zone</a>
+    </div>
+
+    <div id="main">
+        <div class="header">
+            <button class="openbtn" onclick="openNav()">&#9776; Menu</button>
+            
+            <div class="logo-placeholder">
+                <img src="wiserobotics_logo.jpg" alt="WISEROBOTICS Logo">
+            </div>
+            🎪 Code Carnival: LOWER LEVEL CLASS
+        </div>
+        
+        <div class="intro-section">
+            <h2>Welcome, Future Coders!</h2>
+            <p>Ready to start your adventure in PictoBlox? Every project here is built using colorful blocks that control your sprite. We are focusing on **Movement, Logic, and Storytelling**, and remember, every project uses **7 blocks or less**!</p>
+
+            <h3>The Code Block Map</h3>
+            <p>It's easy to find the right block! Just look for the color:</p>
+            <ul class="block-legend">
+                <li class="block-item motion">Motion (Blue) 👟: Moves your sprite.</li>
+                <li class="block-item looks">Looks (Purple) 💜: Changes costumes, size, and makes your sprite talk.</li>
+                <li class="block-item sound">Sound (Pink) 🎶: Plays music and sound effects.</li>
+                <li class="block-item event">Events (Yellow) 🚩: Starts your code when the flag is clicked or a key is pressed.</li>
+                <li class="block-item control">Control (Orange) 🔁: Makes your code wait, loop, or make decisions.</li>
+                <li class="block-item sensing">Sensing (Dark Green) 🖐️: Checks if the sprite is touching something or asks the user a question.</li>
+                <li class="block-item operators">Operators (Light Green) ➕: Helps with math, randomness, and comparing values.</li>
+                <li class="block-item variables">Variables (Dark Orange) 🔠: Stores numbers (like a score) or words.</li>
+            </ul>
+        </div>
+        
+        <h2 class="section-heading" id="motion-tent" style="color: #00BFFF;">
+            🏃 Motion Tent (Projects 1-5)
+        </h2>
+        <div class="section-container">
+            
+            <div class="project-card motion-tent">
+                <div class="card-title">1. Wiggle-Waggle 🐛 (4 Blocks)</div>
+                <div class="card-note">Make your sprite waddle and shake by repeating small movements and turns 10 times.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code control">repeat (10)</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code motion">move (5) steps</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code motion">turn clockwise (10) degrees</span></div>
+            </div>
+
+            <div class="project-card motion-tent">
+                <div class="card-title">2. Corner-to-Corner 📐 (5 Blocks)</div>
+                <div class="card-note">Program your sprite to jump between the four corners of the screen in a sequence.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code motion">go to x: (-200) y: (150)</span></div>
+                <div class="step"><span class="block-code control">wait (1) seconds</span></div>
+                <div class="step"><span class="block-code motion">go to x: (200) y: (150)</span></div>
+                <div class="step"><span class="block-code motion">go to x: (0) y: (-150)</span></div>
+            </div>
+
+            <div class="project-card motion-tent">
+                <div class="card-title">3. Teleport Tag ✨ (3 Blocks)</div>
+                <div class="card-note">When you click the sprite, it disappears and instantly reappears somewhere else!</div>
+                <div class="step"><span class="block-code event">when this sprite clicked</span></div>
+                <div class="step"><span class="block-code sound">start sound [Pop]</span></div>
+                <div class="step"><span class="block-code motion">go to [random position]</span></div>
+            </div>
+
+            <div class="project-card motion-tent">
+                <div class="card-title">4. The Fast Pacer 🏃‍♂️ (4 Blocks)</div>
+                <div class="card-note">Create a character that walks back and forth across the stage forever.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code control">forever</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code motion">move (10) steps</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code motion">if on edge, bounce</span></div>
+            </div>
+
+            <div class="project-card motion-tent">
+                <div class="card-title">5. Look-at-Mouse 👀 (4 Blocks)</div>
+                <div class="card-note">Make your character act like a sentry, always watching and pointing at your mouse cursor.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code motion">set rotation style [all around]</span></div>
+                <div class="step"><span class="block-code control">forever</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code motion">point towards [mouse-pointer]</span></div>
+            </div>
+        </div>
+
+        <h2 class="section-heading" id="story-tent" style="color: #FF69B4;">
+            🎭 Story Tent (Projects 6-10)
+        </h2>
+        <div class="section-container">
+             <div class="project-card story-tent">
+                <div class="card-title">6. Costume Chaos 💃 (4 Blocks)</div>
+                <div class="card-note">Cycle your sprite through its costumes forever to make it look like it's dancing!</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code control">forever</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code looks">next costume</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code control">wait (0.2) seconds</span></div>
+            </div>
+
+            <div class="project-card story-tent">
+                <div class="card-title">7. Say-and-Think 🤔 (4 Blocks)</div>
+                <div class="card-note">Program a two-part conversation: the sprite says something, then thinks about it.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code looks">say [I have a secret!] for (2) seconds</span></div>
+                <div class="step"><span class="block-code looks">think [Hmm...] for (3) seconds</span></div>
+                <div class="step"><span class="block-code looks">say [You are awesome!]</span></div>
+            </div>
+
+            <div class="project-card story-tent">
+                <div class="card-title">8. Ghost Mode 👻 (6 Blocks)</div>
+                <div class="card-note">Use the `ghost` effect to make your sprite fade away and then reappear when clicked.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code looks">set [ghost] effect to (0)</span></div>
+                <div class="step"><span class="block-code event">when this sprite clicked</span></div>
+                <div class="step"><span class="block-code control">repeat (10)</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code looks">change [ghost] effect by (10)</span></div>
+                <div class="step"><span class="block-code control">wait (1) seconds</span></div>
+            </div>
+            
+            <div class="project-card story-tent">
+                <div class="card-title">9. Hidden Message 🤫 (4 Blocks)</div>
+                <div class="card-note">Hide your sprite and make it appear only when you press a secret key.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code looks">hide</span></div>
+                <div class="step"><span class="block-code event">when [H] key pressed</span></div>
+                <div class="step"><span class="block-code looks">show</span></div>
+            </div>
+
+            <div class="project-card story-tent">
+                <div class="card-title">10. Big & Small Click 🤏 (4 Blocks)</div>
+                <div class="card-note">Every time you click the sprite, it grows, and the green flag resets its size.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code looks">set size to (100) %</span></div>
+                <div class="step"><span class="block-code event">when this sprite clicked</span></div>
+                <div class="step"><span class="block-code looks">change size by (10)</span></div>
+            </div>
+        </div>
+
+        <h2 class="section-heading" id="logic-lab" style="color: #4CAF50;">
+            🧪 Logic Lab (Projects 11-15)
+        </h2>
+        <div class="section-container">
+             <div class="project-card logic-lab">
+                <div class="card-title">11. Color Challenge 🎨 (5 Blocks)</div>
+                <div class="card-note">If your sprite touches a specific color on the backdrop, it yells "YIKES!"</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code control">forever</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code control">if [touching color (color selector)?] then</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span class="block-code looks">say [YIKES!] for (1) seconds</span></div>
+                <div class="step"><span class="block-code motion">move (5) steps</span></div>
+            </div>
+
+            <div class="project-card logic-lab">
+                <div class="card-title">12. Simple Password 🔒 (6 Blocks)</div>
+                <div class="card-note">Ask for a number password. Use `if/else` to give 'Granted' or 'Denied' feedback.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code sensing">ask [Code?] and wait</span></div>
+                <div class="step"><span class="block-code control">if [ (answer) = (1234) ] then else</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code looks">say [ACCESS GRANTED!] for (2) seconds</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code looks">say [DENIED.] for (2) seconds</span></div>
+                <div class="step"><span class="block-code looks">switch backdrop to [Success]</span></div>
+            </div>
+
+            <div class="project-card logic-lab">
+                <div class="card-title">13. Personal Greeter 👋 (5 Blocks)</div>
+                <div class="card-note">Ask the user their name, and then use the `join` block to say a personalized greeting.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code sensing">ask [What is your name?] and wait</span></div>
+                <div class="step"><span class="block-code looks">say [ ] for (3) seconds</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code operators">join [Hello, ] [answer]</span></div>
+                <div class="step"><span class="block-code looks">think [Nice name!]</span></div>
+            </div>
+
+            <div class="project-card logic-lab">
+                <div class="card-title">14. The Math Race ➕ (6 Blocks)</div>
+                <div class="card-note">Ask a simple math question and use a comparison block to give instant feedback.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code sensing">ask [Is 10 greater than 5?] and wait</span></div>
+                <div class="step"><span class="block-code control">if [ (answer) = (yes) AND (10) > (5) ] then else</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code looks">say [You are correct!] for (2) seconds</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code looks">say [Try again!] for (2) seconds</span></div>
+                <div class="step"><span class="block-code control">stop [all]</span></div>
+            </div>
+
+            <div class="project-card logic-lab">
+                <div class="card-title">15. Guess My Number 🔢 (7 Blocks)</div>
+                <div class="card-note">Challenge the user to guess if your random number (1 to 10) is high or low (over 5).</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code sensing">ask [Guess: High (6-10) or Low (1-5)?] and wait</span></div>
+                <div class="step"><span class="block-code control">if [ (pick random 1 to 10) > (5) ] then else</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code control">if [ (answer) = (High) ] then else</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span class="block-code looks">say [You got it!] for (2) seconds</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span class="block-code looks">say [Missed it!] for (2) seconds</span></div>
+                <div class="step"><span class="block-code looks">say [Better luck next time!] for (2) seconds</span></div>
+            </div>
+        </div>
+
+        <h2 class="section-heading" id="data-zone" style="color: #FFD700;">
+            📊 Data Zone (Projects 16-20)
+        </h2>
+        <div class="section-container">
+             <div class="project-card data-zone">
+                <div class="card-title">16. Sound Loop 🎵 (4 Blocks)</div>
+                <div class="card-note">Create a simple rhythmic beat by repeating a sound and a short wait block several times.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code control">repeat (5)</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code sound">start sound [Drum]</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code control">wait (0.5) seconds</span></div>
+            </div>
+
+            <div class="project-card data-zone">
+                <div class="card-title">17. Volume Control 🔊 (5 Blocks)</div>
+                <div class="card-note">Press the Up/Down keys to change the project's sound volume.</div>
+                <div class="step"><span class="block-code event">when [up arrow] key pressed</span></div>
+                <div class="step"><span class="block-code sound">change volume by (10)</span></div>
+                <div class="step"><span class="block-code event">when [down arrow] key pressed</span></div>
+                <div class="step"><span class="block-code sound">change volume by (-10)</span></div>
+                <div class="step"><span class="block-code sound">start sound [Click]</span></div>
+            </div>
+
+            <div class="project-card data-zone">
+                <div class="card-title">18. Life Tracker ❤️ (6 Blocks)</div>
+                <div class="card-note">Use a 'Lives' variable that decreases every time the sprite is clicked.</div>
+                <div class="step">**Pre-Step:** Make a variable called **Lives**</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code variables">set [Lives] to (3)</span></div>
+                <div class="step"><span class="block-code event">when this sprite clicked</span></div>
+                <div class="step"><span class="block-code variables">change [Lives] by (-1)</span></div>
+                <div class="step"><span class="block-code looks">change size by (20)</span></div>
+                <div class="step"><span class="block-code looks">change size by (-20)</span></div>
+            </div>
+
+            <div class="project-card data-zone">
+                <div class="card-title">19. Tug-of-War Score ⚔️ (7 Blocks)</div>
+                <div class="card-note">Use two keys to change a variable, making a sprite move left/right like a game.</div>
+                <div class="step">**Pre-Step:** Make a variable called **Position**</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code variables">set [Position] to (0)</span></div>
+                <div class="step"><span class="block-code event">when [right arrow] key pressed</span></div>
+                <div class="step"><span class="block-code variables">change [Position] by (5)</span></div>
+                <div class="step"><span class="block-code event">when [left arrow] key pressed</span></div>
+                <div class="step"><span class="block-code variables">change [Position] by (-5)</span></div>
+                <div class="step"><span class="block-code control">forever</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code motion">set x to [Position]</span></div>
+            </div>
+
+            <div class="project-card data-zone">
+                <div class="card-title">20. High Score Alert 🏆 (5 Blocks)</div>
+                <div class="card-note">When your score variable goes above a certain number (e.g., 50), the sprite shouts "High Score!"</div>
+                <div class="step">**Pre-Step:** Use your **Score** variable from another project.</div>
+                <div class="step"><span class="block-code event">when green flag clicked</span></div>
+                <div class="step"><span class="block-code control">forever</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; <span class="block-code control">if [ (Score) > (50) ] then</span></div>
+                <div class="step"> &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; <span class="block-code looks">say [HIGH SCORE!] for (3) seconds</span></div>
+                <div class="step"><span class="block-code control">wait (1) seconds</span></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function openNav() {
+            document.getElementById("mySidebar").style.width = "250px";
+            document.getElementById("main").style.marginLeft = "250px";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidebar").style.width = "0";
+            document.getElementById("main").style.marginLeft = "0";
+        }
+    </script>
+
+</body>
+</html>
